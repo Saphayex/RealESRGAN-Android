@@ -1,0 +1,13 @@
+/deps/
+/build/
+/dist/
+/state/
+/local.properties
+*.apk
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+.env
+__pycache__/

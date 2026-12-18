@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.resonance.realesrgan.telemetryqa">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36" />
+    <application android:allowBackup="false" android:label="Real-ESRGAN Telemetry QA" />
+    <instrumentation android:name="com.resonance.realesrgan.TelemetryQa"
+        android:targetPackage="com.resonance.realesrgan" android:functionalTest="true" />
+</manifest>

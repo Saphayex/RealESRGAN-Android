@@ -1,0 +1,4 @@
+*.png binary
+*.jpg binary
+*.bin binary
+licenses/** -text whitespace=-blank-at-eol,-space-before-tab

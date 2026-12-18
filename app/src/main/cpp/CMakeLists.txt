@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.22)
+project(realesrgan_android LANGUAGES CXX)
+
+if(NOT ANDROID)
+    message(FATAL_ERROR "realesrgan_jni is an Android NDK target")
+endif()
+
+if(NOT DEFINED ncnn_DIR OR NOT EXISTS "${ncnn_DIR}/ncnnConfig.cmake")
+    if(NOT ESR_NCNN_ROOT AND DEFINED ENV{ESR_NCNN_ROOT})
+        set(ESR_NCNN_ROOT "$ENV{ESR_NCNN_ROOT}")
+    endif()
+    if(NOT ESR_NCNN_ROOT)
+        set(ESR_NCNN_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../../deps/ncnn-20250503-android-vulkan")
+    endif()
+    set(ncnn_DIR "${ESR_NCNN_ROOT}/${ANDROID_ABI}/lib/cmake/ncnn")
+endif()
+find_package(ncnn CONFIG REQUIRED)
+
+add_library(realesrgan_jni SHARED realesrgan_jni.cpp)
+target_compile_features(realesrgan_jni PRIVATE cxx_std_17)
+target_compile_options(realesrgan_jni PRIVATE -Wall -Wextra -Wpedantic -fvisibility=hidden -fvisibility-inlines-hidden)
+# ncnn exports -fno-exceptions; the JNI translation unit uses C++ RAII and translates exceptions to Java.
+set_source_files_properties(realesrgan_jni.cpp PROPERTIES COMPILE_OPTIONS "-fexceptions")
+target_link_options(realesrgan_jni PRIVATE -Wl,-z,max-page-size=16384 -Wl,--exclude-libs,ALL)
+target_link_libraries(realesrgan_jni PRIVATE ncnn android jnigraphics log)
